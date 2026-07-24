@@ -206,31 +206,39 @@ $(document).ready(function(){
                         //*datos de la empresa*//
 
 /*COPIAR AQUI*/
-
 $("#guardarDATOSCORP").click(function(){
 	/*nuevo script pbajar archivos y datos*/
-const formData = new FormData($('#DATOSCORP1form')[0]);
+	const formData = new FormData($('#DATOSCORP1form')[0]);
 
-$.ajax({
-    url: 'datosEPC/controladorD.php',
-    type: 'POST',
-    dataType: 'html',
-    data: formData,
-    cache: false,
-    contentType: false,
-    processData: false
-}).done(function(data) {
+	$.ajax({
+	    url: 'datosEPC/controladorD.php',
+	    type: 'POST',
+	    dataType: 'html',
+	    data: formData,
+	    cache: false,
+	    contentType: false,
+	    processData: false
+	}).done(function(data) {
 		if($.trim(data)=='Ingresado' || $.trim(data)=='Actualizado'){	
-			$('#target1').hide("linear");
-			$("#mensajeDATOSCORP").html("<span id='ACTUALIZADO' >"+data+"</span>");
-			}else{
-			$("#mensajeDATOSCORP").html(data);
+			//$('#target1').hide("linear");
+			$("#mensajeDATOSCORP")
+				.html("<span id='ACTUALIZADO' >"+data+"</span>")
+				.fadeIn()
+				.delay(2000)   // 2 segundos
+				.fadeOut();
+		}else{
+			$("#mensajeDATOSCORP")
+				.html(data)
+				.fadeIn()
+				.delay(2000)   // 2 segundos
+				.fadeOut();
 		}
-})
-.fail(function() {
-    console.log("detect error");
+	})
+	.fail(function() {
+	    console.log("detect error");
+	});
 });
-});
+
 
 
 
@@ -349,13 +357,19 @@ $("#guardarDATOSCONTACTOS").click(function(){
 			$("#obtener_email").load(location.href + " #obtener_email");
 
 			// Mostrar mensaje
-			$("#mensajeCORPCONTACTOS").html("<span id='ACTUALIZADO' >" + data + "</span>");
+			$("#mensajeCORPCONTACTOS").html("<span id='ACTUALIZADO' >"+data+"</span>")
+				.fadeIn()
+				.delay(2000)   // 2 segundos
+				.fadeOut();
 
 			// Limpiar formulario
 			$('#CONTACTOSEMPRESAform')[0].reset();
 
 		} else {
-			$("#mensajeCORPCONTACTOS").html(data);
+			$("#mensajeCORPCONTACTOS").html("<span id='ACTUALIZADO' >"+data+"</span>")
+				.fadeIn()
+				.delay(2000)   // 2 segundos
+				.fadeOut();
 		}
 	})
 	.fail(function() {
@@ -408,32 +422,43 @@ $('#mensajeCORPCONTACTOS').html("<span id='ACTUALIZADO' >"+data+"</span>");
 
 /*PEGAR AQUI*/
 
-$("#guardardireccionBODEGAS").click(function(){
-	/*nuevo script pbajar archivos y datos*/
-const formData = new FormData($('#BODEGASOFICINASform')[0]);
+$("#guardardireccionBODEGAS").click(function () {
+    /*nuevo script pbajar archivos y datos*/
+    const formData = new FormData($('#BODEGASOFICINASform')[0]);
 
-$.ajax({
-    url: 'datosEPC/controladorD.php',
-    type: 'POST',
-    dataType: 'html',
-    data: formData,
-    cache: false,
-    contentType: false,
-    processData: false
-}).done(function(data) {
-		if($.trim(data)=='Ingresado' || $.trim(data)=='Actualizado'){	
-		
-			$("#mensajeBODEGAS").html("<span id='ACTUALIZADO' >"+data+"</span>");
-$('#resetDirBodega').load(location.href + ' #resetDirBodega');
-$('#resetCATEGORIAS').load(location.href + ' #resetCATEGORIAS');			
-			}else{
-			$("#mensajeBODEGAS").html(data);
-		}
-})
-.fail(function() {
-    console.log("detect error");
+    $.ajax({
+        url: 'datosEPC/controladorD.php',
+        type: 'POST',
+        dataType: 'html',
+        data: formData,
+        cache: false,
+        contentType: false,
+        processData: false
+    }).done(function (data) {
+        if ($.trim(data) == 'Ingresado' || $.trim(data) == 'Actualizado') {
+            $("#mensajeBODEGAS").html("<span id='ACTUALIZADO' >"+data+"</span>")
+				.fadeIn()
+				.delay(2000)   // 2 segundos
+				.fadeOut();
+
+            // Recargar secciones
+            $('#resetDirBodega').load(location.href + ' #resetDirBodega');
+            $('#resetCATEGORIAS').load(location.href + ' #resetCATEGORIAS');
+
+            // 🔹 Vaciar el formulario completo
+            $('#BODEGASOFICINASform')[0].reset();
+
+        } else {
+            $("#mensajeBODEGAS")			.html(data)
+				.fadeIn()
+				.delay(2000)   // 2 segundos
+				.fadeOut();
+        }
+    }).fail(function () {
+        console.log("detect error");
+    });
 });
-});
+
 
 
 
@@ -516,32 +541,42 @@ $('#mensajeBODEGAS').html("<span id='ACTUALIZADO' >"+data+"</span>");
 
 
 
-   //*CONTACTOS DE BODEGAS //*
+ //*CONTACTOS DE BODEGAS //*
+$("#guardarDATOSCONTACTOSBODE").click(function () {
+    /*nuevo script pbajar archivos y datos*/
+    const formData = new FormData($('#CONTACTOSBODEEMPRESAform')[0]);
 
-$("#guardarDATOSCONTACTOSBODE").click(function(){
-	/*nuevo script pbajar archivos y datos*/
-const formData = new FormData($('#CONTACTOSBODEEMPRESAform')[0]);
+    $.ajax({
+        url: 'datosEPC/controladorD.php',
+        type: 'POST',
+        dataType: 'html',
+        data: formData,
+        cache: false,
+        contentType: false,
+        processData: false
+    }).done(function (data) {
+        if ($.trim(data) == 'Ingresado' || $.trim(data) == 'Actualizado') {
 
-$.ajax({
-    url: 'datosEPC/controladorD.php',
-    type: 'POST',
-    dataType: 'html',
-    data: formData,
-    cache: false,
-    contentType: false,
-    processData: false
-}).done(function(data) {
-		if($.trim(data)=='Ingresado' || $.trim(data)=='Actualizado'){	
-$('#resetDATOSCONTACTOSBODE').load(location.href + ' #resetDATOSCONTACTOSBODE');
-			$("#mensajeBODEGASCONTACTOS").html("<span id='ACTUALIZADO' >"+data+"</span>");
-			}else{
-			$("#mensajeBODEGASCONTACTOS").html(data);
-		}
-})
-.fail(function() {
-    console.log("detect error");
+            // Recargar sección
+            $('#resetDATOSCONTACTOSBODE').load(location.href + ' #resetDATOSCONTACTOSBODE');
+
+            // Mostrar mensaje
+            $("#mensajeBODEGASCONTACTOS").html("<span id='ACTUALIZADO' >"+data+"</span>")
+				.fadeIn()
+				.delay(2000)   // 2 segundos
+				.fadeOut();
+
+            // 🔹 Limpiar formulario completo
+            $('#CONTACTOSBODEEMPRESAform')[0].reset();
+
+        } else {
+            $("#mensajeBODEGASCONTACTOS").html(data);
+        }
+    }).fail(function () {
+        console.log("detect error");
+    });
 });
-});
+
 
 
 
@@ -648,9 +683,15 @@ $.ajax({
 }).done(function(data) {
 		if($.trim(data)=='Ingresado' || $.trim(data)=='Actualizado'){	
 			/*$("#resetdocs_info_fiscal").load(location.href + " #resetdocs_info_fiscal");	*/
-			$("#mensajeINFORMACIONFISCAL").html("<span id='ACTUALIZADO' >"+data+"</span>");
+			$("#mensajeINFORMACIONFISCAL").html("<span id='ACTUALIZADO' >"+data+"</span>")
+				.fadeIn()
+				.delay(2000)   // 2 segundos
+				.fadeOut();
 			}else{
-			$("#mensajeINFORMACIONFISCAL").html("<span id='ACTUALIZADO' >"+data+"</span>");
+			$("#mensajeINFORMACIONFISCAL").html("<span id='ACTUALIZADO' >"+data+"</span>")
+				.fadeIn()
+				.delay(2000)   // 2 segundos
+				.fadeOut();
 		}
 })
 .fail(function() {
@@ -866,31 +907,44 @@ $('#mensajeINFORMACIONFISCAL').html("<span id='ACTUALIZADO' >"+data+"</span>");
              //*productos y servicios//*
 
 
-$("#guardarserviciosproducto").click(function(){
-	/*nuevo script pbajar archivos y datos*/
-const formData = new FormData($('#PRODUCTOSERVICIOform')[0]);
+$("#guardarserviciosproducto").click(function () {
+    /*nuevo script pbajar archivos y datos*/
+    const formData = new FormData($('#PRODUCTOSERVICIOform')[0]);
 
-$.ajax({
-    url: 'datosEPC/controladorD.php',
-    type: 'POST',
-    dataType: 'html',
-    data: formData,
-    cache: false,
-    contentType: false,
-    processData: false
-}).done(function(data) {
-		if($.trim(data)=='Ingresado' || $.trim(data)=='Actualizado'){	
-			$('#target').hide("linear");
-			$("#mensajePRODUCTOSERVICIO").html("<span id='ACTUALIZADO' >"+data+"</span>");
-			$("#resetProdServ").load(location.href + " #resetProdServ");			
-			}else{
-			$("#mensajePRODUCTOSERVICIO").html(data);
-		}
-})
-.fail(function() {
-    console.log("detect error");
+    $.ajax({
+        url: 'datosEPC/controladorD.php',
+        type: 'POST',
+        dataType: 'html',
+        data: formData,
+        cache: false,
+        contentType: false,
+        processData: false
+    }).done(function (data) {
+        if ($.trim(data) == 'Ingresado' || $.trim(data) == 'Actualizado') {
+            
+            // Ocultar sección
+            $('#target').hide("linear");
+
+            // Mostrar mensaje
+            $("#mensajePRODUCTOSERVICIO").html("<span id='ACTUALIZADO' >"+data+"</span>")
+				.fadeIn()
+				.delay(2000)   // 2 segundos
+				.fadeOut();
+
+            // Recargar área
+            $("#resetProdServ").load(location.href + " #resetProdServ");
+
+            // 🔹 Limpiar formulario completo
+            $('#PRODUCTOSERVICIOform')[0].reset();
+
+        } else {
+            $("#mensajePRODUCTOSERVICIO").html(data);
+        }
+    }).fail(function () {
+        console.log("detect error");
+    });
 });
-});
+
 
 
 
@@ -982,30 +1036,44 @@ $('#mensajePRODUCTOSERVICIO').html("<span id='ACTUALIZADO' >"+data+"</span>");
              //* RECIBOS COPROBANTES O FACTURAS  de las empresas//*
 
 
-$("#guardardatosRECIBOS").click(function(){
-	/*nuevo script pbajar archivos y datos*/
-const formData = new FormData($('#DOCURECIBOSform')[0]);
+$("#guardardatosRECIBOS").click(function () {
+    /*nuevo script pbajar archivos y datos*/
+    const formData = new FormData($('#DOCURECIBOSform')[0]);
 
-$.ajax({
-    url: 'datosEPC/controladorD.php',
-    type: 'POST',
-    dataType: 'html',
-    data: formData,
-    cache: false,
-    contentType: false,
-    processData: false
-}).done(function(data) {
-		if($.trim(data)=='Ingresado' || $.trim(data)=='Actualizado'){	
-$('#resetRECIBOSCYF').load(location.href + ' #resetRECIBOSCYF');
-			$("#mensajeDOCURECIBOS").html("<span id='ACTUALIZADO' >"+data+"</span>");
-			}else{
-			$("#mensajeDOCURECIBOS").html(data);
-		}
-})
-.fail(function() {
-    console.log("detect error");
+    $.ajax({
+        url: 'datosEPC/controladorD.php',
+        type: 'POST',
+        dataType: 'html',
+        data: formData,
+        cache: false,
+        contentType: false,
+        processData: false
+    }).done(function (data) {
+        if ($.trim(data) == 'Ingresado' || $.trim(data) == 'Actualizado') {
+            
+            // Recargar la sección
+            $('#resetRECIBOSCYF').load(location.href + ' #resetRECIBOSCYF');
+            
+            // Mostrar mensaje
+            $("#mensajeDOCURECIBOS").html("<span id='ACTUALIZADO' >"+data+"</span>")
+				.fadeIn()
+				.delay(2000)   // 2 segundos
+				.fadeOut();
+            
+            // 🔹 Limpiar el formulario
+            $('#DOCURECIBOSform')[0].reset();
+
+        } else {
+            $("#mensajeDOCURECIBOS").html(data)
+				.fadeIn()
+				.delay(2000)   // 2 segundos
+				.fadeOut();
+        }
+    }).fail(function () {
+        console.log("detect error");
+    });
 });
-});
+
 
   
 //DOCURECIBOSform
@@ -1093,30 +1161,47 @@ $('#mensajeDOCURECIBOS').html("<span id='ACTUALIZADO' >"+data+"</span>");
              //* docuentos clasificados de las empresas//*
 
 
-$("#guardardatosclasificados").click(function(){
-	/*nuevo script pbajar archivos y datos*/
-const formData = new FormData($('#DOCUCLASIFform')[0]);
+$("#guardardatosclasificados").click(function () {
+    /*nuevo script pbajar archivos y datos*/
+    const formData = new FormData($('#DOCUCLASIFform')[0]);
 
-$.ajax({
-    url: 'datosEPC/controladorD.php',
-    type: 'POST',
-    dataType: 'html',
-    data: formData,
-    cache: false,
-    contentType: false,
-    processData: false
-}).done(function(data) {
-		if($.trim(data)=='Ingresado' || $.trim(data)=='Actualizado'){	
-			$("#resetDOCUCLASIF").load(location.href + " #resetDOCUCLASIF");
-			$("#mensajeDOCUCLASIF").html("<span id='ACTUALIZADO' >"+data+"</span>");
-			}else{
-			$("#mensajeDOCUCLASIF").html(data);
-		}
-})
-.fail(function() {
-    console.log("detect error");
+    $.ajax({
+        url: 'datosEPC/controladorD.php',
+        type: 'POST',
+        dataType: 'html',
+        data: formData,
+        cache: false,
+        contentType: false,
+        processData: false
+    }).done(function (data) {
+        if ($.trim(data) == 'Ingresado' || $.trim(data) == 'Actualizado') {
+            
+            // Recargar la sección
+            $("#resetDOCUCLASIF").load(location.href + " #resetDOCUCLASIF");
+
+            // Mostrar mensaje
+            $("#mensajeDOCUCLASIF").html("<span id='ACTUALIZADO' >"+data+"</span>")
+				.fadeIn()
+				.delay(2000)   // 2 segundos
+				.fadeOut();
+
+            // 🔹 Limpiar formulario
+            $('#DOCUCLASIFform')[0].reset();
+
+        } else {
+            $("#mensajeDOCUCLASIF").html(data)
+				.fadeIn()
+				.delay(2000)   // 2 segundos
+				.fadeOut();
+        }
+    }).fail(function () {
+        console.log("detect error");
+    });
 });
-});
+
+
+
+
 
 
 $(document).on('click', '.view_datadocuclasificadosmodifica', function(){
@@ -1255,32 +1340,45 @@ $('#mensajedatoslegales').html("<span id='ACTUALIZADO' >"+data+"</span>");
 
              //* DATOS BANCARIOS DE LA EMPRESA//*
 
+$("#guardardatosbancarios").click(function () {
+    /*nuevo script pbajar archivos y datos*/
+    const formData = new FormData($('#DATOSBANCARIOSform')[0]);
 
-$("#guardardatosbancarios").click(function(){
-	/*nuevo script pbajar archivos y datos*/
-const formData = new FormData($('#DATOSBANCARIOSform')[0]);
+    $.ajax({
+        url: 'datosEPC/controladorD.php',
+        type: 'POST',
+        dataType: 'html',
+        data: formData,
+        cache: false,
+        contentType: false,
+        processData: false
+    }).done(function (data) {
+        if ($.trim(data) == 'Ingresado' || $.trim(data) == 'Actualizado') {
+            
+            // Ocultar sección
+            $('#target9').hide("linear");
 
-$.ajax({
-    url: 'datosEPC/controladorD.php',
-    type: 'POST',
-    dataType: 'html',
-    data: formData,
-    cache: false,
-    contentType: false,
-    processData: false
-}).done(function(data) {
-		if($.trim(data)=='Ingresado' || $.trim(data)=='Actualizado'){	
-			$('#target9').hide("linear");
-			$("#mensajeDATOSBANCARIOS").html("<span id='ACTUALIZADO' >"+data+"</span>");
-$('#resetDatosBancarios').load(location.href + ' #resetDatosBancarios');			
-			}else{
-			$("#mensajeDATOSBANCARIOS").html(data);
-		}
-})
-.fail(function() {
-    console.log("detect error");
+            // Mostrar mensaje
+            $("#mensajeDATOSBANCARIOS").html("<span id='ACTUALIZADO'>" + data + "</span>").fadeIn()
+				.delay(2000)   // 2 segundos
+				.fadeOut();
+
+            // Recargar área
+            $('#resetDatosBancarios').load(location.href + ' #resetDatosBancarios');
+
+            // 🔹 Limpiar formulario
+            $('#DATOSBANCARIOSform')[0].reset();
+
+        } else {
+            $("#mensajeDATOSBANCARIOS").html(data).fadeIn()
+				.delay(2000)   // 2 segundos
+				.fadeOut();
+        }
+    }).fail(function () {
+        console.log("detect error");
+    });
 });
-});
+
 
 
 
@@ -1362,33 +1460,47 @@ $('#mensajeDATOSBANCARIOS').html("<span id='ACTUALIZADO' >"+data+"</span>");
 
 
              //* REFERENCIAS COMERCIALES DE LA EMPRESA//*
+$("#guardardatosreferencias").click(function () {
+    /*nuevo script pbajar archivos y datos*/
+    const formData = new FormData($('#REFERENCIASCform')[0]);
 
+    $.ajax({
+        url: 'datosEPC/controladorD.php',
+        type: 'POST',
+        dataType: 'html',
+        data: formData,
+        cache: false,
+        contentType: false,
+        processData: false
+    }).done(function (data) {
+        if ($.trim(data) == 'Ingresado' || $.trim(data) == 'Actualizado') {
+            
+            // Ocultar sección
+            $('#target10').hide("linear");
 
-$("#guardardatosreferencias").click(function(){
-	/*nuevo script pbajar archivos y datos*/
-const formData = new FormData($('#REFERENCIASCform')[0]);
+            // Mostrar mensaje
+            $("#mensajeREFERENCIAS").html("<span id='ACTUALIZADO' >"+data+"</span>")
+				.fadeIn()
+				.delay(2000)   // 2 segundos
+				.fadeOut();
 
-$.ajax({
-    url: 'datosEPC/controladorD.php',
-    type: 'POST',
-    dataType: 'html',
-    data: formData,
-    cache: false,
-    contentType: false,
-    processData: false
-}).done(function(data) {
-		if($.trim(data)=='Ingresado' || $.trim(data)=='Actualizado'){	
-			$('#target10').hide("linear");
-			$("#mensajeREFERENCIAS").html("<span id='ACTUALIZADO' >"+data+"</span>");
-$('#resetreferencias').load(location.href + ' #resetreferencias');			
-			}else{
-			$("#mensajeREFERENCIAS").html(data);
-		}
-})
-.fail(function() {
-    console.log("detect error");
+            // Recargar área
+            $('#resetreferencias').load(location.href + ' #resetreferencias');
+
+            // 🔹 Limpiar formulario
+            $('#REFERENCIASCform')[0].reset();
+
+        } else {
+            $("#mensajeREFERENCIAS").html(data)
+				.fadeIn()
+				.delay(2000)   // 2 segundos
+				.fadeOut();
+        }
+    }).fail(function () {
+        console.log("detect error");
+    });
 });
-});
+
 
 
 
@@ -1492,7 +1604,10 @@ $("#guardapresentacion").click(function(){
       $("#resetpresentacion").load(location.href + " #resetpresentacion");	
 
       // Mostrar mensaje
-      $("#mensajePRESENTACIONES").html("<span id='ACTUALIZADO' >"+data+"</span>");
+      $("#mensajePRESENTACIONES").html("<span id='ACTUALIZADO' >"+data+"</span>")
+				.fadeIn()
+				.delay(2000)   // 2 segundos
+				.fadeOut();
 
       // Limpiar formulario
       $('#PRESENTACIONESform')[0].reset();
@@ -1725,32 +1840,42 @@ $(document).on('click', '.view_datadocufiscalborrar', function(){
 
 
 
-$("#enviarDOCUMENTOSFISCALES").click(function(){
-	/*nuevo script pbajar archivos y datos*/
-const formData = new FormData($('#DOCUFISCALform')[0]);
+$("#enviarDOCUMENTOSFISCALES").click(function () {
+    /*nuevo script pbajar archivos y datos*/
+    const formData = new FormData($('#DOCUFISCALform')[0]);
 
-$.ajax({
- url:'datosEPC/controladorD.php',
-    type: 'POST',
-    dataType: 'html',
-    data: formData,
-    cache: false,
-    contentType: false,
-    processData: false
-}).done(function(data) {
+    $.ajax({
+        url: 'datosEPC/controladorD.php',
+        type: 'POST',
+        dataType: 'html',
+        data: formData,
+        cache: false,
+        contentType: false,
+        processData: false
+    }).done(function (data) {
 
-		if($.trim(data)=='Ingresado' || $.trim(data)=='Actualizado'){	
-			//$('#target3').hide("linear");
-			$("#resetedocufiscal").load(location.href + " #resetedocufiscal");
-			$("#mensajeDOCUFISCAL").html("<span id='ACTUALIZADO' >"+data+"</span>");
-			}else{
-			$("#mensajeDOCUFISCAL").html(data);
-		}
-})
-.fail(function() {
-    console.log("detect error");
+        if ($.trim(data) == 'Ingresado' || $.trim(data) == 'Actualizado') {
+
+            // Recargar sección
+            $("#resetedocufiscal").load(location.href + " #resetedocufiscal");
+
+            // Mostrar mensaje
+            $("#mensajeDOCUFISCAL").html("<span id='ACTUALIZADO' >"+data+"</span>")
+				.fadeIn()
+				.delay(2000)   // 2 segundos
+				.fadeOut();
+
+            // 🔹 Vaciar formulario
+            $('#DOCUFISCALform')[0].reset();
+
+        } else {
+            $("#mensajeDOCUFISCAL").html(data);
+        }
+    }).fail(function () {
+        console.log("detect error");
+    });
 });
-});
+
 
 //SCRIPT enviar EMAIL //
 $(document).on('click', '#enviar_email_DOCUFISCAL', function(){
