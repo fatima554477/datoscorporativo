@@ -26,7 +26,7 @@
                </tr>
                <tr>
     <th style="background:#ebf8fa; text-align:left" scope="col">NOMBRE DE LA OFICINA, SUCURSAL O BODEGA:</th>
-    <td  style="background:#ebf8fa"><input type="text" class="form-control" id="validationCustom03" required=""  value="<?php echo $BODEGA_INFORMACION; ?>" name="BODEGA_INFORMACION1"></td>
+    <td  style="background:#ebf8fa"><input type="text" class="form-control" id="validationCustom03" required=""  value="<?php echo $BODEGA_INFORMACION; ?>" name="BODEGA_INFORMACION"></td>
 
     </tr>
 
